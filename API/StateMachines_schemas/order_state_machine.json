@@ -1,0 +1,38 @@
+﻿{
+  "OrderStateMachine": {
+    "states": [
+      "pending",
+      "processing",
+      "shipped",
+      "delivered",
+      "canceled"
+    ],
+    "transitions": [
+      {
+        "from": "pending",
+        "to": "processing",
+        "handlers": [ "LoggingHandler", "Twitty.StateMachine.Imp.Handlers.PendingToProcessingHandler", "LoggingHandler", "SendWelcomeEmail", "LoggingHandler", "SendDynamicEmail" ]
+      },
+      {
+        "from": "processing",
+        "to": "shipped",
+        "handlers": [ "SendWelcomeEmail", "SendDynamicEmail" ]
+      },
+      {
+        "from": "shipped",
+        "to": "delivered",
+        "handlers": [ "SendDynamicEmail" ]
+      },
+      {
+        "from": "pending",
+        "to": "canceled",
+        "handlers": [ "Twitty.StateMachine.Imp.Handlers.PendingToProcessingHandler" ]
+      },
+      {
+        "from": "processing",
+        "to": "canceled",
+        "handlers": [ "Twitty.StateMachine.Imp.Handlers.PendingToProcessingHandler" ]
+      }
+    ]
+  }
+}

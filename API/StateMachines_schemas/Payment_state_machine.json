@@ -1,0 +1,20 @@
+﻿{
+  "PaymentStateMachine": {
+    "states": [
+      "pending",
+      "processing"
+    ],
+    "transitions": [
+      {
+        "from": "pending",
+        "to": "processing",
+        "handlers": [ "LoggingHandler", "Twitty.StateMachine.Imp.Handlers.PendingToProcessingHandler", "payhandle" ]
+      },
+      {
+        "from": "processing",
+        "to": "shipped",
+        "handlers": [ "SendWelcomeEmail", "LoggingHandler", "payhandle", "SendDynamicEmail" ]
+      }
+    ]
+  }
+}
